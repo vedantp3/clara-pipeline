@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  n8n:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clara_n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=false
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - PIPELINE_BASE_PATH=/data/outputs/accounts
+      - INPUTS_BASE_PATH=/data/inputs
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./outputs:/data/outputs
+      - ./inputs:/data/inputs
+      - ./scripts:/data/scripts
+      - ./prompts:/data/prompts
+
+volumes:
+  n8n_data:

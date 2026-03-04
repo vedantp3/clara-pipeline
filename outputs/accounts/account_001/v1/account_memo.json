@@ -1,0 +1,83 @@
+{
+  "company_name": "Ben's Electric Solutions",
+  "contact_name": "Ben Penoyer",
+  "contact_email": "Ben@Benselectricsolutionsteam.com",
+  "contact_phone": "403-975-1773",
+  "office_address": "17119 Sundown Road, Southeast Calgary, Alberta. T2X3D4",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "08:00",
+    "end": "18:00",
+    "timezone": "America/Edmonton"
+  },
+  "services_supported": [
+    "Service calls",
+    "Small jobs",
+    "Odd jobs",
+    "Renovations",
+    "Troubleshooting",
+    "New custom home projects",
+    "Tenant infill",
+    "Tenant improvement",
+    "EV chargers installation",
+    "Hot tub hookups (electrical)",
+    "Panel changes",
+    "Service maintenance",
+    "Outlet replacements",
+    "Aluminum wiring mitigation",
+    "Generator connection (electrical design and installation)",
+    "Lighting upgrades (LED)"
+  ],
+  "emergency_definition": [
+    "Gas station pumps going down (for specific property managers)",
+    "Situations requiring immediate attention where extensive questioning is not feasible"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "Ben Penoyer",
+    "primary_phone": "403-975-1773",
+    "secondary_contact": null,
+    "secondary_phone": null,
+    "order": [
+      "Ben Penoyer"
+    ],
+    "fallback": "Clara AI automatically transfers the call to Ben Penoyer"
+  },
+  "non_emergency_routing_rules": {
+    "action": "Clara AI answers calls, screens them, filters out irrelevant/sales calls, answers general and technical questions, collects job details, suggests appointment times, and sends notifications (email/text) to Ben or designated team members. Certain pre-approved contacts can bypass screening.",
+    "collect_fields": [
+      "Caller's name",
+      "Address where work will be done",
+      "Best phone number to reach caller",
+      "Preferred date and time for assessment/service",
+      "Problem description / Service request details"
+    ]
+  },
+  "call_transfer_rules": {
+    "transfer_timeout_seconds": null,
+    "retry_count": null,
+    "on_transfer_fail": null
+  },
+  "integration_constraints": [
+    "CRM: Jobber (integration in process, coming soon)",
+    "Accounting: QuickBooks (used, but invoicing through Jobber)"
+  ],
+  "after_hours_flow_summary": "Clara AI is available 24/7 to answer calls. During after-hours (after 6 PM and weekends), Clara will take calls, gather information, and can schedule jobs for the next available working day (e.g., after 8 AM). Clara can also route emergency calls to Ben. Notifications (email/text) will be sent to Ben or team members.",
+  "office_hours_flow_summary": "Clara AI will answer most business calls, screening them and filtering out sales calls. For legitimate inquiries, Clara will collect necessary details, answer customer questions (including technical ones), and suggest appointment times. Notifications will be sent via email and text, and information will be available on a dashboard. Ben can configure specific contacts (e.g., family, preferred contractors) to bypass Clara and ring his phone directly. Smart escalations to specific personnel can be configured.",
+  "questions_or_unknowns": [
+    "Exact days of the week for regular business hours (inferred Monday-Friday)",
+    "Specific details for call transfer rules (timeout, retry count, action on transfer failure)",
+    "Specific pricing or plans for additional Clara AI agents beyond Clara Answers (e.g., dispatcher, confirmer, reviewer, collections)"
+  ],
+  "notes": "Ben Penoyer is a sole proprietor (planning to incorporate) for Ben's Electric Solutions, an electrical service business. He has 30 years of experience and has been running his own business for 8 years. He uses Jobber for CRM and QuickBooks for accounting. He has 2-3 company vans and uses subcontractors. He is bringing on an operations manager/estimator named Greg. Ben is interested in a 3-month trial of Clara Answers at $249/month for 500 minutes. He wants Clara to answer most business calls, with specific numbers or contacts configured to bypass screening.",
+  "account_id": "account_001",
+  "schema_version": "1.0",
+  "memo_version": "v1",
+  "created_at": "2026-03-04T18:52:25.086976+00:00",
+  "updated_at": "2026-03-04T18:52:25.086976+00:00"
+}

@@ -1,0 +1,261 @@
+{
+  "name": "Clara Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "demo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Webhook Demo",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "demo-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { execSync } = require('child_process');\nconst accountId = $input.first().json.body.account_id;\nconst transcriptPath = $input.first().json.body.transcript_path;\nconst cmd = `python3 /data/scripts/extract_memo.py --account_id=${accountId} --path=${transcriptPath} --type=demo`;\nconst result = execSync(cmd, { encoding: 'utf-8', timeout: 120000 });\nreturn [{ json: { stdout: result, account_id: accountId } }];"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Extract Demo Memo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { execSync } = require('child_process');\nconst accountId = $input.first().json.account_id;\nconst cmd = `python3 /data/scripts/generate_agent_spec.py --account_id=${accountId} --version=v1`;\nconst result = execSync(cmd, { encoding: 'utf-8', timeout: 120000 });\nreturn [{ json: { stdout: result, account_id: accountId } }];"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Generate v1 Agent Spec",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'ok', account_id: $('Webhook Demo').item.json.body.account_id, version: 'v1' }) }}"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Respond Demo OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "onboarding",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000001",
+      "name": "Webhook Onboarding",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        560
+      ],
+      "webhookId": "onboarding-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { execSync } = require('child_process');\nconst accountId = $input.first().json.body.account_id;\nconst transcriptPath = $input.first().json.body.transcript_path;\nconst cmd = `python3 /data/scripts/extract_memo.py --account_id=${accountId} --path=${transcriptPath} --type=onboarding`;\nconst result = execSync(cmd, { encoding: 'utf-8', timeout: 120000 });\nreturn [{ json: { stdout: result, account_id: accountId } }];"
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Extract Onboarding Memo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { execSync } = require('child_process');\nconst accountId = $input.first().json.account_id;\nconst cmd = `python3 /data/scripts/apply_onboarding_patch.py --account_id=${accountId}`;\nconst result = execSync(cmd, { encoding: 'utf-8', timeout: 120000 });\nreturn [{ json: { stdout: result, account_id: accountId } }];"
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000003",
+      "name": "Apply Onboarding Patch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'ok', account_id: $('Webhook Onboarding').item.json.body.account_id, version: 'v2' }) }}"
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000004",
+      "name": "Respond Onboarding OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        910,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "batch",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000001",
+      "name": "Webhook Batch",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        820
+      ],
+      "webhookId": "batch-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { execSync } = require('child_process');\nconst result = execSync('python3 /data/scripts/batch_run.py', { encoding: 'utf-8', timeout: 600000 });\nreturn [{ json: { stdout: result } }];"
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000002",
+      "name": "Run Batch Pipeline",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'ok', output: $json.stdout }) }}"
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Respond Batch OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        690,
+        820
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Demo": {
+      "main": [
+        [
+          {
+            "node": "Extract Demo Memo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Demo Memo": {
+      "main": [
+        [
+          {
+            "node": "Generate v1 Agent Spec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate v1 Agent Spec": {
+      "main": [
+        [
+          {
+            "node": "Respond Demo OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Onboarding": {
+      "main": [
+        [
+          {
+            "node": "Extract Onboarding Memo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Onboarding Memo": {
+      "main": [
+        [
+          {
+            "node": "Apply Onboarding Patch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Onboarding Patch": {
+      "main": [
+        [
+          {
+            "node": "Respond Onboarding OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Batch": {
+      "main": [
+        [
+          {
+            "node": "Run Batch Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Batch Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Respond Batch OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 3,
+  "updatedAt": "2026-01-20T00:00:00.000Z",
+  "versionId": "2"
+}

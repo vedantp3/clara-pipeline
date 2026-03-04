@@ -1,0 +1,85 @@
+{
+  "company_name": "Ben's Electric Solutions",
+  "contact_name": "Ben",
+  "contact_email": "info@BENSELECTRICSOLUTIONSTEAM.com",
+  "contact_phone": "403-975-1773",
+  "office_address": "17119 Sundown Road, Southeast Calgary, Alberta. T2X3D4",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "08:00",
+    "end": "17:00",
+    "timezone": "America/Edmonton"
+  },
+  "services_supported": [
+    "New client inquiries",
+    "Small job requests",
+    "Service call scheduling",
+    "Quote inquiries",
+    "Appointment scheduling",
+    "Electrical services estimates"
+  ],
+  "emergency_definition": [
+    "Calls from G&M Pressure Washing (property management company) regarding properties they manage (Chevron and ESSO gas stations) requiring emergency electrical service after hours."
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "Ben",
+    "primary_phone": "403-975-1773",
+    "secondary_contact": null,
+    "secondary_phone": null,
+    "order": [
+      "If emergency call from G&M Pressure Washing for managed properties, patch through directly to Ben's second phone number."
+    ],
+    "fallback": "For all other after-hours emergencies, inform caller that their call will be returned the next business day."
+  },
+  "non_emergency_routing_rules": {
+    "action": "Clara will answer calls. Initially, if Ben does not answer or declines, calls are forwarded to Clara. Once Ben's second phone number is active, Clara will be the first point of contact and can transfer calls to Ben's second phone number if a caller insists on speaking to a person.",
+    "collect_fields": [
+      "Caller's name",
+      "Caller's purpose for calling",
+      "Appointment details (if applicable)",
+      "Quote details (if applicable)",
+      "Location for service",
+      "Service call fee understanding (if explicitly asked by caller: $115 call out fee, $98/hour residential rate, billed in half-hour increments after the first half-hour covered by the call out fee)"
+    ]
+  },
+  "call_transfer_rules": {
+    "transfer_timeout_seconds": null,
+    "retry_count": null,
+    "on_transfer_fail": null
+  },
+  "integration_constraints": [
+    "Call forwarding from main business line to Clara for unanswered/declined calls (Android device)",
+    "Email notifications for new calls",
+    "SMS notifications for new calls",
+    "Clara to be the primary answerer with transfer capability to Ben's second phone number once available."
+  ],
+  "after_hours_flow_summary": "For emergency calls from G&M Pressure Washing (managing Chevron/ESSO gas stations), Clara will patch the call through directly to Ben's second phone number. For all other after-hours callers, Clara will inform them that their call will be returned the next business day.",
+  "office_hours_flow_summary": "Clara will handle incoming calls. Initially, calls are forwarded to Clara if Ben (on Android) does not answer or declines. Once Ben's dedicated transfer line (second number) is active, Clara will be the primary answering agent. Clara will manage inquiries for new clients, small jobs, service calls, appointment scheduling, and quotes. Clara will disclose the $115 service call fee and $98/hour residential rate (billed in half-hour increments) only if explicitly asked by the caller. If a caller insists on speaking to a person, Clara can transfer the call to Ben's second phone number. Post-call notifications will be sent via email to info@BENSELECTRICSOLUTIONSTEAM.com and via SMS to Ben's main business phone number.",
+  "questions_or_unknowns": [
+    "Exact days of the week for regular business hours (inferred Monday-Friday)",
+    "Specific details for call transfer rules (timeout, retry count, action on transfer failure)",
+    "Specific pricing or plans for additional Clara AI agents beyond Clara Answers (e.g., dispatcher, confirmer, reviewer, collections)",
+    "office_address not found in transcript",
+    "business_hours.timezone not confirmed",
+    "Specific second phone number (for call transfers from Clara and emergency routing)",
+    "Specific main business phone number (for SMS notifications and initial forwarding)",
+    "contact_phone not found in transcript",
+    "Action on call transfer failure",
+    "Office address",
+    "Business hours timezone",
+    "Call transfer timeout in seconds",
+    "Call transfer retry count"
+  ],
+  "notes": "Client signed DocuSign agreement for a 3-month term with price lock for 12 months. Clara can be temporarily turned off/on. Follow-up meeting scheduled for Friday at 2:00 PM to review test calls and dashboard.",
+  "account_id": "account_001",
+  "schema_version": "1.0",
+  "memo_version": "v2",
+  "created_at": "2026-03-04T18:52:25.086976+00:00",
+  "updated_at": "2026-03-04T18:52:45.256234+00:00"
+}
